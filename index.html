@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>班級成績分析系統 使用說明</title>
+<style>
+body {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: #1e293b;
+  line-height: 1.8;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  background: #f0f4f8;
+}
+h1, h2, h3 {
+  line-height: 1.35;
+  color: #0f172a;
+}
+h1 {
+  font-size: 2rem;
+  border-bottom: 4px solid #1a56db;
+  padding-bottom: 12px;
+}
+h2 {
+  font-size: 1.35rem;
+  margin-top: 36px;
+  border-left: 6px solid #7c3aed;
+  padding-left: 12px;
+}
+h3 {
+  font-size: 1.08rem;
+  margin-top: 22px;
+  color: #334155;
+}
+a { color: #1a56db; text-decoration: none; font-weight: bold; }
+a:hover { text-decoration: underline; color: #7c3aed; }
+code {
+  background: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  background: white;
+}
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  text-align: left;
+}
+.note {
+  background: #eff6ff;
+  border-left: 5px solid #1a56db;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+.warning {
+  background: #fffbeb;
+  border-left: 5px solid #d97706;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+.example {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 10px 0;
+}
+@media print {
+  body { background: white; padding: 0; }
+  a { color: #1e293b; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<h1>📊 班級成績分析系統 使用說明</h1>
+
+<p>本成績分析系統是一款專為中學教師開發的純前端網頁工具，可將校務行政系統下載的班級段考成績 Excel 檔案進行即時的數據統計、五標計算、視覺化圖表繪製以及多次考試的進退步趨勢追蹤。本系統在設計上注重隱私保護，所有成績資料皆在您的瀏覽器本機內進行解析與分析，絕不上傳至任何外部伺服器，安全且快速。</p>
+
+<p><strong>系統線上版網址：</strong><br>
+<a href="https://froglssh.github.io/class-grades-analyzer-online/" target="_blank">https://froglssh.github.io/class-grades-analyzer-online/</a></p>
+
+<h2>⚠️ 重要！前置作業與資料下載說明</h2>
+<div class="warning">
+  <strong>💡 校務行政系統下載指南：</strong><br>
+  在開始使用本程式前，請務必先從學校的<strong>「校務行政系統」</strong>下載班級成績資料，並留意以下事項：
+  <ul>
+    <li><strong>下載格式：</strong> 必須為 <strong>Excel 檔案 (.xlsx 或 .xls)</strong>，不支援 PDF 或純文字檔。</li>
+    <li><strong>科目與名次欄位：</strong> 下載的 Excel 檔案應包含「座號」、「姓名」、各科分數，並建議含有「總分」、「平均」、「班級名次」等欄位以啟用完整分析功能。</li>
+    <li><strong>多次考試比較：</strong> 老師可以分別下載「第一次段考」、「第二次段考」與「期末考」等多次不同的 Excel 檔案，並在程式中同時拖曳或選擇上傳，進行多次成績起伏的對比與進退步分析。</li>
+  </ul>
+</div>
+
+<h2>一、開啟系統與上傳檔案</h2>
+<ol>
+  <li>以現代瀏覽器（建議 Chrome、Edge、Safari）開啟系統線上版網址。</li>
+  <li>在「上傳成績檔案」區域，點擊以選取您剛才下載的 Excel 成績檔案，或直接將一個或多個 Excel 檔案拖曳至此區域。</li>
+  <li><strong>資料解析與驗證：</strong> 
+    <ul>
+      <li>系統會自動開啟「成績資料驗證結果」視窗，檢查是否有座號重複、分數超出正常範圍（0~100）、平均分數差距過大等狀況。</li>
+      <li>若發現錯誤，系統會列出警告或錯誤細節。老師可點選「確認，載入資料」進入分析，或點選「取消，重新上傳」修正 Excel 內容後再次上傳。</li>
+    </ul>
+  </li>
+  <li>載入資料後，系統便會自動在主畫面展開分析分頁。</li>
+</ol>
+
+<h2>二、主要功能分頁指南</h2>
+
+<h3>1. 📋 成績一覽</h3>
+<p>以表格完整呈現全班的座號、姓名（<strong>姓名會自動進行遮罩處理以符合個資隱私規範</strong>）、各科成績、總分、平均與班級名次。</p>
+<ul>
+  <li><strong>不及格標示：</strong> 低於 60 分的學生成績將以紅色區塊顯著標記，方便導師快速掌握各科不及格人數。</li>
+  <li><strong>切換考試：</strong> 若同時上傳了多筆 Excel，可使用下拉選單切換檢視不同的考試。</li>
+  <li><strong>資料列印：</strong> 提供「列印／下載 PDF」功能，點擊後會開啟瀏覽器的列印視窗，您可以將當前表格儲存為 PDF 檔案或直接印出。</li>
+</ul>
+
+<h3>2. 📏 五標統計</h3>
+<p>針對每次段考的各學科，自動計算出教育部定義的五項指標（均為該範圍內學生的平均值）：</p>
+<ul>
+  <li><strong>頂標：</strong> 前 12% 學生之平均成績。</li>
+  <li><strong>前標：</strong> 前 25% 學生之平均成績。</li>
+  <li><strong>均標：</strong> 前 50% 學生之平均成績。</li>
+  <li><strong>後標：</strong> 後 25% 學生之平均成績。</li>
+  <li><strong>底標：</strong> 後 12% 學生之平均成績。</li>
+</ul>
+<p>此分頁能協助老師評估該次段考的試題難易度與班級整體的學習表現落點。</p>
+
+<h3>3. 📈 全班分析</h3>
+<p>利用直觀的圖表呈現班級整體的表現，包含：</p>
+<ul>
+  <li>各科平均分數與及格率對比。</li>
+  <li>各科成績級距分布圖（每 10 分為一個級距，例如 90~100 分、80~90 分的人數統計）。</li>
+  <li>平均分數與總分的分布曲線，方便掌握班級成績是呈現常態分布還是雙峰分布。</li>
+</ul>
+
+<h3>4. 🧑‍🎓 個人分析</h3>
+<p>提供單一學生表現的雷達圖或分析圖表。老師可於下拉選單選取特定學生座號：</p>
+<ul>
+  <li>呈現該學生在各科的得分，並與「班級平均值」進行重疊對比，找出該生的強勢學科與需要加強的弱勢學科。</li>
+  <li>條列該生的各項統計數據。</li>
+</ul>
+
+<h3>5. 📊 名次分析</h3>
+<p>針對學生的排名分佈進行分析，能看出全班在不同分數段的人數聚集狀況，並協助找出極端表現的同學以進行個別輔導。</p>
+
+<h3>6. 🔄 多次比較（多次段考比較）</h3>
+<div class="note">
+  <strong>🌟 亮點功能：追蹤學生成長軌跡</strong><br>
+  當您同時上傳兩次（含）以上的段考 Excel 檔案時，此分頁便會啟用：
+  <ul>
+    <li><strong>全班比較：</strong> 以折線圖呈現全班各學科在多次考試間的平均分數起伏，協助學科老師或導師了解班級整體成績是否進步。</li>
+    <li><strong>個人比較：</strong> 選取特定座號後，折線圖會繪製出該位同學在多次段考的各科成績變化、班級排名進退步曲線，非常適合親師會談或引導學生進行自主學習反思。</li>
+  </ul>
+</div>
+
+<h3>7. 💾 匯出功能</h3>
+<ul>
+  <li><strong>Excel 匯出：</strong> 可以選擇下載「當前段考」或將「多次段考」的合併數據重新匯出為標準的 `.xlsx` 檔案，方便老師做後續的檔案整理。</li>
+  <li><strong>完整列印：</strong> 提供「列印完整分析報告」選項，可將所有分頁的圖表與數據整合成一份適合書面閱讀的報告，供存檔或呈報使用。</li>
+</ul>
+
+<h2>三、常見問題 FAQ</h2>
+<h3>1. 為什麼上傳 Excel 檔案後顯示「未能識別任何科目欄位」？</h3>
+<p>系統是根據常見的學科關鍵字（如：國文、英文、數學、選修物理等）來識別科目。如果您的 Excel 標題是自訂代碼或特殊名稱，系統可能無法自動識別。建議您將 Excel 的第一列（表頭）中的科目名稱修改為常見的中文名稱後重新上傳。</p>
+
+<h3>2. 班級成績分析系統會洩漏學生的成績個資嗎？</h3>
+<p><strong>完全不會。</strong> 這是本程式最大的特色之一。所有的檔案讀取、解析、運算與圖表繪製，全部都在您的本機電腦瀏覽器中執行，完全不需要網路連線也能正常運作，資料不會傳送給任何伺服器，絕無個資外洩風險。</p>
+
+<h3>3. 多次段考比較折線圖中，檔案的排序不對？</h3>
+<p>多次比較折線圖的順序是根據您「上傳檔案的順序」或「檔案名稱」來排列。建議在下載 Excel 後，將檔名命名為有順序性的名稱（例如：<code>01_第一次段考.xlsx</code>、<code>02_第二次段考.xlsx</code>），以確保比較順序正確。</p>
+
+</body>
+</html>
